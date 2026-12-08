@@ -1,0 +1,291 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000008 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000007 /* main.swift */; };
+		A1000000000000000000000B /* status-pass.png in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000A /* status-pass.png */; };
+		A1000000000000000000000D /* status-checking.png in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000C /* status-checking.png */; };
+		A1000000000000000000000F /* status-blocked.png in Resources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000000E /* status-blocked.png */; };
+		A10000000000000000000011 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000010 /* AppIcon.icns */; };
+		A10000000000000000000013 /* ensure_hook.py in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000012 /* ensure_hook.py */; };
+		A10000000000000000000015 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A10000000000000000000014 /* Cocoa.framework */; };
+		A10000000000000000000017 /* Network.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A10000000000000000000016 /* Network.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A10000000000000000000006 /* CC Guard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "CC Guard.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000007 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		A10000000000000000000009 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1000000000000000000000A /* status-pass.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "status-pass.png"; sourceTree = "<group>"; };
+		A1000000000000000000000C /* status-checking.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "status-checking.png"; sourceTree = "<group>"; };
+		A1000000000000000000000E /* status-blocked.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "status-blocked.png"; sourceTree = "<group>"; };
+		A10000000000000000000010 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
+		A10000000000000000000012 /* ensure_hook.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = ensure_hook.py; sourceTree = "<group>"; };
+		A10000000000000000000014 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+		A10000000000000000000016 /* Network.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Network.framework; path = System/Library/Frameworks/Network.framework; sourceTree = SDKROOT; };
+		A10000000000000000000022 /* app-icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "app-icon.png"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A10000000000000000000005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000015 /* Cocoa.framework in Frameworks */,
+				A10000000000000000000017 /* Network.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A10000000000000000000018 = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000007 /* main.swift */,
+				A10000000000000000000009 /* Info.plist */,
+				A10000000000000000000012 /* ensure_hook.py */,
+				A10000000000000000000010 /* AppIcon.icns */,
+				A1000000000000000000001A /* icons */,
+				A10000000000000000000019 /* Products */,
+				A10000000000000000000023 /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		A10000000000000000000019 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000006 /* CC Guard.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A1000000000000000000001A /* icons */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000022 /* app-icon.png */,
+				A1000000000000000000000A /* status-pass.png */,
+				A1000000000000000000000C /* status-checking.png */,
+				A1000000000000000000000E /* status-blocked.png */,
+			);
+			path = icons;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000023 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000014 /* Cocoa.framework */,
+				A10000000000000000000016 /* Network.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A10000000000000000000002 /* CC Guard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1000000000000000000001F /* Build configuration list for PBXNativeTarget "CC Guard" */;
+			buildPhases = (
+				A10000000000000000000003 /* Sources */,
+				A10000000000000000000004 /* Resources */,
+				A10000000000000000000005 /* Frameworks */,
+				A10000000000000000000029 /* Install to Applications */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "CC Guard";
+			productName = "CC Guard";
+			productReference = A10000000000000000000006 /* CC Guard.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A10000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A10000000000000000000002 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = A10000000000000000000020 /* Build configuration list for PBXProject "CC-Guard" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = A10000000000000000000018;
+			productRefGroup = A10000000000000000000019 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A10000000000000000000002 /* CC Guard */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A10000000000000000000004 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000000000000000000000B /* status-pass.png in Resources */,
+				A1000000000000000000000D /* status-checking.png in Resources */,
+				A1000000000000000000000F /* status-blocked.png in Resources */,
+				A10000000000000000000011 /* AppIcon.icns in Resources */,
+				A10000000000000000000013 /* ensure_hook.py in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		A10000000000000000000029 /* Install to Applications */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Install to Applications";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nDEST=\"/Applications/${PRODUCT_NAME}.app\"\nSRC=\"${BUILT_PRODUCTS_DIR}/${FULL_PRODUCT_NAME}\"\nif [ ! -d \"$SRC\" ]; then\n  echo \"error: 没有找到编译结果 $SRC\"\n  exit 1\nfi\nuid=$(id -u)\nlaunchctl bootout \"gui/${uid}/com.zhangxw.company-ip-guard\" >/dev/null 2>&1 || true\npkill -9 -f \"${PRODUCT_NAME}.app/Contents/MacOS/\" >/dev/null 2>&1 || true\nsleep 0.2\nrm -rf \"$DEST\"\nditto \"$SRC\" \"$DEST\"\nfor bin in \"$DEST/Contents/MacOS/\"*; do\n  if [ -f \"$bin\" ]; then\n    codesign --force --sign - \"$bin\" || true\n  fi\ndone\ncodesign --force --sign - \"$DEST\"\necho \"已安装到 $DEST\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A10000000000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000008 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A1000000000000000000001D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_NS_ASSERTIONS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A1000000000000000000001E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A1000000000000000000001B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.zhangxw.company-ip-guard";
+				PRODUCT_MODULE_NAME = CCGuard;
+				PRODUCT_NAME = "CC Guard";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A1000000000000000000001C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.zhangxw.company-ip-guard";
+				PRODUCT_MODULE_NAME = CCGuard;
+				PRODUCT_NAME = "CC Guard";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1000000000000000000001F /* Build configuration list for PBXNativeTarget "CC Guard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1000000000000000000001B /* Debug */,
+				A1000000000000000000001C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000000000000000000020 /* Build configuration list for PBXProject "CC-Guard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1000000000000000000001D /* Debug */,
+				A1000000000000000000001E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A10000000000000000000001 /* Project object */;
+}
