@@ -47,7 +47,7 @@ let defaultRegions = [
     "FI", "FJ", "FM", "FR",
     "GA", "GB", "GD", "GE", "GH", "GM", "GN", "GQ", "GR", "GT", "GW", "GY",
     "HN", "HR", "HT", "HU",
-    "IE", "IL", "IN", "IS", "IT",
+    "ID", "IE", "IL", "IN", "IS", "IT",
     "JM", "JO", "JP",
     "KE", "KG", "KH", "KI", "KN", "KR", "KW", "KZ",
     "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY",
