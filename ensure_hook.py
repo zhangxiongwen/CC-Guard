@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # 从 Claude Code 用户配置里去掉本公司出口检查。
-# 全局 Hook 会在每次发消息前运行，Cursor 里的对话也会被拦住。只保留菜单栏程序监视 claude 进程。
+# 只保留菜单栏程序监视 Claude 进程。
 import json
 import os
 

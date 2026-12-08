@@ -1,6 +1,6 @@
 # CC Guard
 
-macOS 菜单栏程序。当前公网 IPv4 不在白名单里，或系统时区、语言对应的地区不在地区白名单里时，自动关闭 Claude 桌面版和命令行里的 Claude Code。不处理 Cursor。
+macOS 菜单栏程序。当前公网 IPv4 不在白名单里，或系统时区、语言对应的地区不在地区白名单里时，自动关闭 Claude 桌面版和命令行里的 Claude Code。
 
 ![菜单](docs/screenshots/0-menu.png)
 
