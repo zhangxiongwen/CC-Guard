@@ -323,9 +323,30 @@ func parsePids(_ output: String) -> [Int32] {
     output.split(whereSeparator: \.isNewline).compactMap { Int32($0.trimmingCharacters(in: .whitespaces)) }
 }
 
+func isClaudeCodeCommand(_ command: String) -> Bool {
+    if command.contains("Cursor.app") { return false }
+    if command.contains("CC Guard") { return false }
+    if command.contains("Claude.app") { return false }
+    if command.contains("claude-code/cli.js") { return true }
+    if command.contains("@anthropic-ai/claude-code") { return true }
+    if command.contains("/bin/claude") { return true }
+    let executable = (command.split(separator: " ").first.map(String.init) ?? command) as NSString
+    return executable.lastPathComponent == "claude"
+}
+
 func claudeCodePids() -> [Int32] {
-    guard let result = runCapturing("/usr/bin/pgrep", ["-f", "claude-code/cli.js"], timeout: 3) else { return [] }
-    return parsePids(result.output)
+    guard let result = runCapturing("/bin/ps", ["-ax", "-o", "pid=,command="], timeout: 3) else { return [] }
+    var found: [Int32] = []
+    for line in result.output.split(whereSeparator: \.isNewline) {
+        let raw = line.trimmingCharacters(in: .whitespaces)
+        guard let space = raw.firstIndex(where: { $0.isWhitespace }) else { continue }
+        guard let pid = Int32(String(raw[..<space])) else { continue }
+        let command = String(raw[space...]).trimmingCharacters(in: .whitespaces)
+        if isClaudeCodeCommand(command), !found.contains(pid) {
+            found.append(pid)
+        }
+    }
+    return found
 }
 
 func claudeDesktopPids() -> [Int32] {
@@ -340,19 +361,26 @@ func claudeIsRunning() -> Bool {
 func killClaudeTree() {
     var notes: [String] = []
     for pid in claudeCodePids() {
-        kill(pid, SIGKILL)
+        // 负号发给这一组进程，避免只杀掉外壳、底下的 node 还在。
+        _ = kill(-pid, SIGKILL)
+        _ = kill(pid, SIGKILL)
         notes.append("命令行 \(pid)")
     }
     let desktop = claudeDesktopPids()
     for pid in desktop {
-        kill(pid, SIGKILL)
+        _ = kill(-pid, SIGKILL)
+        _ = kill(pid, SIGKILL)
         notes.append("桌面版 \(pid)")
     }
     if !desktop.isEmpty {
         _ = runCapturing("/usr/bin/pkill", ["-9", "-f", "Claude.app/Contents/Frameworks/"], timeout: 3)
     }
+    _ = runCapturing("/usr/bin/pkill", ["-9", "-f", "claude-code/cli.js"], timeout: 3)
+    _ = runCapturing("/usr/bin/pkill", ["-9", "-f", "/bin/claude"], timeout: 3)
     if !notes.isEmpty {
         appendLog("已结束 Claude：\(notes.joined(separator: "，"))")
+    } else {
+        appendLog("没有找到正在运行的 Claude 进程")
     }
 }
 
@@ -1088,12 +1116,30 @@ final class GuardApp: NSObject, NSApplicationDelegate, NSTableViewDataSource, NS
             item.tag = index
             menu.addItem(item)
         }
+        let stopClaude = NSMenuItem(title: "关闭 Claude 和命令行", action: #selector(confirmStopClaude(_:)), keyEquivalent: "")
+        stopClaude.target = self
+        menu.addItem(stopClaude)
         let quit = NSMenuItem(title: "退出", action: #selector(confirmQuit(_:)), keyEquivalent: "")
         quit.target = self
         menu.addItem(quit)
         menu.delegate = self
         statusItem.menu = menu
         paintStatusTitle("检查中")
+    }
+
+    /// 手动关掉桌面版和命令行。守卫自己还继续跑。
+    @objc func confirmStopClaude(_ sender: Any?) {
+        DispatchQueue.main.async {
+            let alert = NSAlert()
+            alert.alertStyle = .informational
+            alert.messageText = "要关掉正在运行的 Claude 吗？"
+            alert.informativeText = "会同时关掉 Claude 桌面版，和命令行里的 Claude Code。CC Guard 还在菜单栏继续运行。"
+            alert.addButton(withTitle: "取消")
+            alert.addButton(withTitle: "关闭")
+            if alert.runModal() == .alertSecondButtonReturn {
+                killClaudeTree()
+            }
+        }
     }
 
     /// 退出后守卫不再运行，Claude 也不会再被自动关掉。先问一句，确认了才退。
